@@ -30,11 +30,18 @@ class OrderGenerator(BaseGenerator):
         billing_addresses = AddressFetcher.get_unique_addresses(count, country_mode=self.country_mode)
 
         orders_list = []
+        used_nums = set()
         for i in range(count):
             ship_data = shipping_addresses[i] if i < len(shipping_addresses) else shipping_addresses[0]
             bill_data = billing_addresses[i] if i < len(billing_addresses) else billing_addresses[0]
-            orders_list.append(self.generate_single(shipping_data=ship_data, billing_data=bill_data))
-        
+            order = self.generate_single(shipping_data=ship_data, billing_data=bill_data)
+            # En lotes grandes el sufijo aleatorio (100-999) se repetía dentro del mismo segundo/día:
+            # se regenera con 4 dígitos hasta que el número de orden sea único en el lote.
+            while order.order_num in used_nums:
+                order.order_num = f"ORD-{order.order_date.strftime('%Y%m%d-%H%M%S')}-{random.randint(1000, 9999)}"
+            used_nums.add(order.order_num)
+            orders_list.append(order)
+
         return orders_list
 
     def _generate_item(self, sku: str = None) -> OrderItem:
