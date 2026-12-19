@@ -2562,6 +2562,10 @@ def orders(
     days_back: int = 0,
     country: str = typer.Option("US", "--country", help="Ubicación de residencias: US, INT, MIXED"),
     currency: Optional[str] = typer.Option(None, "--currency", help="Moneda de las órdenes: USD (predeterminado), cualquier código ISO (EUR, MXN, COP...) o AUTO (según país). En API, si no se indica, usa la del perfil o USD."),
+    via_rules: bool = typer.Option(False, "--via-rules", help="API: carga por la API pública (/admin/api/2024-01/orders) para que las órdenes pasen por las reglas Before Import Order, como un canal. Sin esta opción se guardan directo, sin reglas."),
+    workers: int = typer.Option(5, "--workers", help="API: número de envíos en paralelo."),
+    qty: Optional[int] = typer.Option(None, "--qty", help="Cantidad fija por línea (por defecto aleatoria 1-5)."),
+    geo_fix: bool = typer.Option(False, "--geo-fix", help="SOLO PRUEBAS (temporal, hasta corregir BACK-85 en Condor): país en 2 letras y estado enviado en customer.customer_email para que la API pública guarde el estado correcto."),
     _pregenerated_data: Optional[List[str]] = typer.Option(None, hidden=True)
 ):
     """Genera órdenes de venta (Sales Orders) en CSV o carga vía API con residencias reales garantizadas."""
@@ -2576,6 +2580,27 @@ def orders(
         _pregenerated_data = None
     if type(currency).__name__ == "OptionInfo" or "OptionInfo" in str(type(currency)):
         currency = None
+    if "OptionInfo" in str(type(via_rules)):
+        via_rules = False
+    if "OptionInfo" in str(type(workers)):
+        workers = 5
+    if "OptionInfo" in str(type(qty)):
+        qty = None
+    if "OptionInfo" in str(type(geo_fix)):
+        geo_fix = False
+
+    def _apply_qty(order_list):
+        # --qty: fija la cantidad de cada línea y recalcula el total de la orden.
+        if not qty:
+            return order_list
+        for o in order_list:
+            for it in o.items:
+                it.quantity = qty
+            try:
+                o.total_price = round(sum(float(it.sold_price) * it.quantity for it in o.items), 2)
+            except Exception:
+                pass
+        return order_list
     try:
         currency = normalize_currency(currency, default=None)
     except ValueError as e:
@@ -2594,6 +2619,7 @@ def orders(
     else:
         gen = OrderGenerator(country_mode=country, currency=gen_currency)
         data = gen.generate_batch(count, multi_sku=multi_sku, skus=skus, days_back=days_back, country_mode=country)
+        data = _apply_qty(data)
     if format == "csv":
         filename = output or get_timestamp_filename("orders")
         CSVExporter.export(data, filename, config.output_dir)
@@ -2610,7 +2636,8 @@ def orders(
                         "name": p_name,
                         "token": p_data.get("token"),
                         "company_id": p_data.get("company_id"),
-                        "process_id": p_data.get("process_id"),
+                        # --process-id permite apuntar a otro canal de la misma empresa (p. ej. el de Shopify).
+                        "process_id": process_id or p_data.get("process_id"),
                         "currency": p_data.get("currency"),
                         "api_url": p_data.get("api_base_url") or api_url
                     })
@@ -2639,7 +2666,10 @@ def orders(
 
             base_url = prof.get("api_url") or config.get("api_base_url")
             exporter = APIExporter(base_url, prof['token'])
-            
+            exporter.geo_fix = geo_fix
+            if geo_fix:
+                console.print("   🗺️  Modo --geo-fix (temporal): país en 2 letras y estado en customer.customer_email")
+
             # Intentar obtener SKUs reales del tenant para evitar errores 422
             # Prioridad de moneda: la elegida (--currency) > la del perfil > USD. AUTO = según país.
             effective_currency = normalize_currency(currency or prof.get('currency'), default=DEFAULT_CURRENCY)
@@ -2647,20 +2677,24 @@ def orders(
                 effective_currency = None
             console.print(f"   💱 Moneda: {effective_currency or 'según país de la dirección'}")
 
-            tenant_skus = exporter.get_tenant_skus(prof['company_id'])
+            # Si se pasaron --skus / --skus-file se respetan; si no, se usan los SKUs reales del tenant.
+            tenant_skus = [] if skus else exporter.get_tenant_skus(prof['company_id'])
             if tenant_skus and not _pregenerated_data:
                 console.print(f"   ℹ️ Detectados {len(tenant_skus)} SKUs activos en el tenant. Regenerando órdenes para este tenant con SKUs reales...")
                 gen = OrderGenerator(country_mode=country, currency=gen_currency)
-                tenant_data = gen.generate_batch(count, multi_sku=multi_sku, skus=tenant_skus, days_back=days_back, country_mode=country)
+                tenant_data = _apply_qty(gen.generate_batch(count, multi_sku=multi_sku, skus=tenant_skus, days_back=days_back, country_mode=country))
             else:
                 tenant_data = data
-                
+
+            if via_rules:
+                console.print(f"   🧭 Modo --via-rules: API pública, process_id {prof['process_id']} (las órdenes pasan por las reglas)")
             results = exporter.upload_orders(
-                tenant_data, 
-                prof['company_id'], 
-                prof['process_id'], 
-                max_workers=5,
-                forced_currency=effective_currency
+                tenant_data,
+                prof['company_id'],
+                prof['process_id'],
+                max_workers=workers,
+                forced_currency=effective_currency,
+                via_rules=via_rules
             )
             for r in results:
                 r["tenant"] = prof["name"]

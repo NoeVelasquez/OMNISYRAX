@@ -95,7 +95,7 @@ class APIExporter:
                 logger.debug(f"Error consultando endpoint {endpoint}: {e}")
         return skus
 
-    def _upload_single_order(self, order: Order, company_id: str, process_id: str, index: int, endpoint: str, forced_currency: str = None) -> Dict[str, Any]:
+    def _upload_single_order(self, order: Order, company_id: str, process_id: str, index: int, endpoint: str, forced_currency: str = None, allow_tenant_fallback: bool = True) -> Dict[str, Any]:
         payload = self._build_order_payload(order, company_id, process_id, index, forced_currency)
         order_num_with_idx = payload.get("order_num", f"{order.order_num}-{index}")
         headers = self._get_headers(idempotency_key=f"order-{order_num_with_idx}")
@@ -109,7 +109,8 @@ class APIExporter:
                 response = requests.post(endpoint, json=payload, headers=headers, timeout=15)
 
             # Si 401 Unauthenticated en el endpoint público, reintentar con el endpoint de tenant (/api/1.0/tenants/{company_id}/orders)
-            if response.status_code == 401 and "/admin/api/2024-01/" in endpoint:
+            # (Desactivado en modo --via-rules: el endpoint de tenant guarda la orden sin pasar por las reglas.)
+            if response.status_code == 401 and "/admin/api/2024-01/" in endpoint and allow_tenant_fallback:
                 alt_endpoint = f"{self.base_url}/api/1.0/tenants/{company_id}/orders"
                 logger.info(f"🔄 Reintentando con endpoint alternativo de tenant: {alt_endpoint}")
                 response = requests.post(alt_endpoint, json=payload, headers=headers, timeout=15)
@@ -140,8 +141,15 @@ class APIExporter:
             logger.error(f"💥 Error de conexión al cargar {order_num_with_idx}: {e}")
             return {"order_num": order_num_with_idx, "success": False, "status": 0, "error": f"Error de conexión: {str(e)}"}
 
-    def upload_orders(self, orders: List[Order], company_id: str, process_id: str, max_workers: int = 5, forced_currency: str = None) -> List[Dict[str, Any]]:
-        endpoint = f"{self.base_url}/api/1.0/tenants/{company_id}/orders"
+    def upload_orders(self, orders: List[Order], company_id: str, process_id: str, max_workers: int = 5, forced_currency: str = None, via_rules: bool = False) -> List[Dict[str, Any]]:
+        # via_rules=False (por defecto): /api/1.0/tenants/{id}/orders guarda la orden directo, SIN reglas.
+        # via_rules=True: API pública /admin/api/2024-01/orders crea una ServiceOrder READY_TO_MIGRATE y
+        # lanza MigrateOrdersJob, igual que un canal (Shopify): pasa por las reglas Before Import Order.
+        if via_rules:
+            endpoint = f"{self.base_url}/admin/api/2024-01/orders"
+        else:
+            endpoint = f"{self.base_url}/api/1.0/tenants/{company_id}/orders"
+        allow_fallback = not via_rules
         results = []
         
         if not orders:
@@ -161,14 +169,14 @@ class APIExporter:
             
             if max_workers <= 1 or len(orders) <= 1:
                 for i, order in enumerate(orders):
-                    res = self._upload_single_order(order, company_id, process_id, i, endpoint, forced_currency)
+                    res = self._upload_single_order(order, company_id, process_id, i, endpoint, forced_currency, allow_fallback)
                     results.append(res)
                     progress.advance(task)
             else:
                 from concurrent.futures import ThreadPoolExecutor, as_completed
                 with ThreadPoolExecutor(max_workers=max_workers) as executor:
                     futures = {
-                        executor.submit(self._upload_single_order, order, company_id, process_id, i, endpoint, forced_currency): order
+                        executor.submit(self._upload_single_order, order, company_id, process_id, i, endpoint, forced_currency, allow_fallback): order
                         for i, order in enumerate(orders)
                     }
                     for future in as_completed(futures):
@@ -178,6 +186,24 @@ class APIExporter:
         return results
 
     def _build_order_payload(self, order: Order, company_id: str, process_id: str, index: int, forced_currency: str = None) -> Dict[str, Any]:
+        payload = self._build_order_payload_base(order, company_id, process_id, index, forced_currency)
+        if getattr(self, "geo_fix", False):
+            # ── --geo-fix: SOLO PARA PRUEBAS. Quitar cuando se corrija en Condor (OMNI-2050, hallazgo BACK-85). ──
+            # Condor Public/OrderController::mappingOrderData() copia customer.customer_email en customer_state
+            # y customer_phone. Para que la orden llegue con el estado correcto, se envía el código del estado
+            # en customer.customer_email (email y teléfono de la orden quedan con ese código).
+            # Además se usa el país en 2 letras ("US"), como llegan las órdenes de Shopify, para que ProxiPod
+            # pueda geolocalizar la dirección.
+            iso2 = order.shipping_address.country or "US"
+            state = order.shipping_address.state or "FL"
+            for key in ("customer_country", "customer_bill_country"):
+                payload[key] = iso2
+            payload["customer"]["customer_country"] = iso2
+            payload["customer"]["customer_email"] = state
+            payload["customer_bill"]["customer_bill_country"] = iso2
+        return payload
+
+    def _build_order_payload_base(self, order: Order, company_id: str, process_id: str, index: int, forced_currency: str = None) -> Dict[str, Any]:
         # Mapeo ISO Alpha-2 a Alpha-3 (Omnio prefiere 3 letras)
         iso3 = {
             "US": "USA", "MX": "MEX", "ES": "ESP", "PT": "PRT", 
