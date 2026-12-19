@@ -1,0 +1,1085 @@
+{
+  "mapperOrder": {
+    "origins": [
+      {
+        "id": "0cd197ae-6f91-4420-bf68-5159ab174535",
+        "value": "order_id",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "2f0342c1-b07b-47c9-ada5-f0fbe613218f",
+        "value": "order_ref",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "848e4a33-1a63-4e6a-82ef-6000b9c98ce1",
+        "value": "order_ref_2",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "069b2afd-bbb2-4a2a-9ffe-1cf22bc8eb0e",
+        "value": "account_id",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "cbd9dde5-9f9b-48a2-aa2b-2321f256b261",
+        "value": "process_id",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "d67ca628-4d36-4487-8144-2d9e922c9f51",
+        "value": "data",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "0fdb3a2d-30ac-4c22-a8bb-3391a6a33228",
+        "value": "order_num_api",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "3cca5798-ca3c-47ae-9134-f0f86fdd8bcd",
+        "value": "orig_ship_method",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "c7b310aa-dd12-439c-8c37-d99f95ff6ece",
+        "value": "orig_carrier",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "1977305a-bb28-48f9-9cc5-e4531f69bd3a",
+        "value": "api_order_id",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "f3287840-742e-4da7-aa54-5cda903222b9",
+        "value": "option1",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "695d549b-7db5-4a19-9fa9-0ed995b7cf4c",
+        "value": "option2",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "25a9f72b-810d-4810-92be-2e80a9add306",
+        "value": "option3",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "e457a37b-e8c9-4138-89a7-b9ce3007a15a",
+        "value": "option4",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "83239b39-67f1-4dc3-be89-e91744dd587a",
+        "value": "option5",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "4a93689a-ed62-4dae-9e2c-f8245e209410",
+        "value": "dump15",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "3a95e256-8a44-400a-9833-af6cbdb24e0c",
+        "value": "dump28",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "ed82967c-cef5-452c-9772-28ef51795846",
+        "value": "total_sold_price",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "a9eb8ed3-cc44-4b37-8c25-dbf64d7f8b3f",
+        "value": "shipto",
+        "type": "string",
+        "typeOfVar": "string",
+        "isFather": true,
+        "valueDefault": null
+      },
+      {
+        "id": "bd97fcd9-581f-45f0-baf9-3056009028f0",
+        "value": "shipto/name",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "1b989839-bb3d-4706-ad70-5732e0ffdf23",
+        "value": "shipto/address1",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "b3668726-0d62-4639-9800-68191190a0d0",
+        "value": "shipto/address2",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "c2ee7c51-c3f4-41c9-a31b-48860ea95002",
+        "value": "shipto/city",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "c34ee95f-1e86-4c9f-85f4-284c58af3189",
+        "value": "shipto/state",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "98fce7c8-d5b6-4605-9b1a-ae37b1f45a76",
+        "value": "shipto/zip",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "e0e5d791-34d2-4299-a9b2-d8d1e408f000",
+        "value": "shipto/country",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "e9086777-7d88-4dd9-8231-2bf2681b1e6e",
+        "value": "boxes",
+        "type": "string",
+        "typeOfVar": "string",
+        "isFather": true,
+        "valueDefault": null,
+        "function": {
+          "short_name": "repeat_element_box",
+          "name": "Repeat element level box",
+          "icon": "pi pi-replay"
+        }
+      },
+      {
+        "id": "9e4a3f41-1e5c-43e9-a397-1e3e0c69f5e0",
+        "value": "boxes/box_num",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "581f962a-df8a-47f4-b7d7-2064f578ca7d",
+        "value": "boxes/weight",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "dc02155d-409e-4d9b-9593-352bee89511e",
+        "value": "boxes/length",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "4a804361-e117-4792-8966-47a6d293dcb3",
+        "value": "boxes/width",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "91fe09f8-a7c2-4d76-b76c-1296a2b1c65b",
+        "value": "boxes/height",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "69fd9654-df57-4907-b5d5-9ead6f46d615",
+        "value": "boxes/tracking_number",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "c30b8e5a-1418-4f2d-9dd1-6b7af64aa727",
+        "value": "boxes/order_ship_method",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "a5268604-81a2-4d30-913c-9d5ae596b764",
+        "value": "boxes/shipping_carrier",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "dab69a35-4f4c-4691-8428-b611f857e788",
+        "value": "boxes/shipping_cost",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "42d0d2da-db8c-4393-b425-66db0e1d2bb7",
+        "value": "boxes/shipping_date",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "379ed627-b1e7-49ed-b7f8-edab4c1393f3",
+        "value": "boxes/items",
+        "type": "string",
+        "typeOfVar": "string",
+        "isFather": true,
+        "valueDefault": null,
+        "function": {
+          "short_name": "repeat_element_sku",
+          "name": "Repeat element level sku",
+          "icon": "pi pi-refresh"
+        }
+      },
+      {
+        "id": "f729fa39-09b4-4d8f-b7ea-e46f490589f4",
+        "value": "boxes/items/sku",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "7dfa66d9-f19f-4894-9d69-14ef8c086717",
+        "value": "boxes/items/qty",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "78a591ca-e1d0-4d98-9d1c-93aa6d3db1b4",
+        "value": "boxes/items/sold_price",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "d0680b64-9b51-4a1e-b018-ab58ea19af9c",
+        "value": "boxes/items/currency",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "8d6c506c-f0d3-4bbe-9011-d401cfbc04fa",
+        "value": "boxes/items/description",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "5cd124cf-924e-4ad1-abac-5bf4a5fae840",
+        "value": "boxes/items/merchant_sku",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "7eda595e-1426-4cf9-922b-ab0dab06620c",
+        "value": "boxes/items/upc",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      },
+      {
+        "id": "3834c7c4-7916-4e15-b271-0f09dae99e25",
+        "value": "boxes/items/barcode",
+        "type": "string",
+        "typeOfVar": "string",
+        "valueDefault": null
+      }
+    ],
+    "destinations": [
+      {
+        "id": "279f2be4-70d9-4e6e-aff9-59a5fe512e67",
+        "value": "Invoice",
+        "type": "string",
+        "typeOfVar": "string",
+        "isFather": true,
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "494f77c4-16bc-4020-ad55-9d5deaf6e0d2",
+        "value": "Invoice/poNumber",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "poNumber"
+          }
+        }
+      },
+      {
+        "id": "aa025603-b227-4d0f-bf4b-322acdd85651",
+        "value": "Invoice/InvoiceNumber",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "InvoiceNumber"
+          }
+        }
+      },
+      {
+        "id": "19467a96-79c2-40ae-8f46-ab594ad9d93d",
+        "value": "Invoice/InvoiceDate",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "node_date",
+          "name": "Date",
+          "icon": "pi pi-calendar"
+        }
+      },
+      {
+        "id": "7fbad627-e182-489b-a0cc-1d55f3d7a5d9",
+        "value": "Invoice/InvoiceDateTime",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "node_datetime",
+          "name": "DateTime",
+          "icon": "pi pi-clock"
+        }
+      },
+      {
+        "id": "274171eb-bd9d-4bfe-83e9-93290b00e4bd",
+        "value": "Invoice/AddressType",
+        "type": "string",
+        "typeOfVar": "string",
+        "isFather": true,
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "4233a1e1-5df2-47db-bcc3-742bbe62a196",
+        "value": "Invoice/AddressType/ContactName",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "d639c4e8-0181-4e0d-b28b-05c25124f8db",
+        "value": "Invoice/AddressType/Address1",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "aae9d3ad-9859-44fb-b3b2-83f88613fa20",
+        "value": "Invoice/AddressType/Address2",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "ce48da81-ea40-4a80-9988-b513f480cfe1",
+        "value": "Invoice/AddressType/City",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "24f461df-21c1-4cde-ab89-b1ad6da59e0a",
+        "value": "Invoice/AddressType/State",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "4c1779fb-6f83-478c-a97a-b015ed53f313",
+        "value": "Invoice/AddressType/PostalCode",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "308c49c0-cf2a-420d-88fb-88ce1bac0f7a",
+        "value": "Invoice/AddressType/Country",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "f1db7ac8-d034-4bd2-afe0-e998ac8730e2",
+        "value": "Invoice/EffectiveDate",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "node_date",
+          "name": "Date",
+          "icon": "pi pi-calendar"
+        }
+      },
+      {
+        "id": "6f8a87df-8fd7-465a-8cac-6eff2fdae921",
+        "value": "Invoice/ShippedDate",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "087e00c5-b6f0-4232-ac5d-748f0ca64f11",
+        "value": "Invoice/Vendor",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "Vendor"
+          }
+        }
+      },
+      {
+        "id": "74c4a380-c74a-4264-bfa6-458163407f90",
+        "value": "Invoice/CustomerOrderNumber",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "CustomerOrderNumber"
+          }
+        }
+      },
+      {
+        "id": "5fb2b400-191f-46ec-8441-c0cb3605f755",
+        "value": "Invoice/Department",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "Department"
+          }
+        }
+      },
+      {
+        "id": "e9ac1b1a-42b0-469d-8f46-2f8ce2ed15dd",
+        "value": "Invoice/MerchandiseTypeCode",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "MerchandiseTypeCode"
+          }
+        }
+      },
+      {
+        "id": "e237b17d-defb-4321-a15f-9423b731b4bc",
+        "value": "Invoice/OrderDate",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "OrderDate"
+          }
+        }
+      },
+      {
+        "id": "c03b7769-ae2c-475d-abaf-def5cf76447e",
+        "value": "Invoice/trxBalanceDue",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "1c53ec31-0015-4896-a06d-ca190f7f8893",
+        "value": "Invoice/discountBreakout",
+        "type": "string",
+        "typeOfVar": "string",
+        "isFather": true,
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "65533593-c759-4952-96fc-13430178ab52",
+        "value": "Invoice/discountBreakout/discTypeCode",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "c25c91d9-8879-4b22-9958-2b692f144308",
+        "value": "Invoice/discountBreakout/discDateCode",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "a981ffb2-dcb7-4821-89d7-58efa6cc06a4",
+        "value": "Invoice/discountBreakout/discPercent",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "747d82bb-a0b6-42a5-8eb2-b89ba70c6737",
+        "value": "Invoice/discountBreakout/discDueDate",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "dedad7d6-5ac8-4546-a58a-6e0303aa1ab5",
+        "value": "Invoice/discountBreakout/discDaysDue",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "c4161dd7-44a0-43a5-94e5-0c8225e647e9",
+        "value": "Invoice/discountBreakout/discAmount",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "d564a2f7-0ea0-4368-98e6-a633100d49e6",
+        "value": "Invoice/discountBreakout/description",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "5b4d2e3e-2d94-4b76-b2fe-0eead8706b52",
+        "value": "Invoice/LineItems",
+        "type": "string",
+        "typeOfVar": "string",
+        "isFather": true,
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "50d05370-587d-40bb-beaf-c6a711e5468c",
+        "value": "Invoice/LineItems/LineItem",
+        "type": "string",
+        "typeOfVar": "string",
+        "isFather": true,
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "repeat_element_sku",
+          "name": "Repeat element level sku",
+          "icon": "pi pi-tag"
+        }
+      },
+      {
+        "id": "fb1668ec-73e3-43a0-aa70-27c93fb161ce",
+        "value": "Invoice/LineItems/LineItem/OrderLineNumber",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "OrderLineNumber"
+          }
+        }
+      },
+      {
+        "id": "0a1aef5f-6ea5-41cd-90d2-b8eb43b53b9f",
+        "value": "Invoice/LineItems/LineItem/SKU",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "SKU"
+          }
+        }
+      },
+      {
+        "id": "79689390-ad67-4a1f-8960-61f988cbb3e5",
+        "value": "Invoice/LineItems/LineItem/UPC",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "UPC"
+          }
+        }
+      },
+      {
+        "id": "770cf201-1f97-42a6-a3f7-f07637c361ef",
+        "value": "Invoice/LineItems/LineItem/ShipQty",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "ShipQty"
+          }
+        }
+      },
+      {
+        "id": "302f346a-6128-4f61-b4fb-9894b0eb709b",
+        "value": "Invoice/LineItems/LineItem/ShipUOM",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "icon": "pi pi-search",
+          "name": "Search element in order",
+          "short_name": "search_in_order",
+          "params": {
+            "element": "UnitOfMeasure"
+          },
+          "name_field": null,
+          "description": "This function search an element in order",
+          "typeService": [
+            "INTEGRATION_COMMERCE_HUB",
+            "INTEGRATION_EDI",
+            "INTEGRATION_DIAMOND_GRAPHICS"
+          ],
+          "typeMapper": [
+            "XML_ACKNOWLEDGEMENT",
+            "XML_ASN",
+            "XML_INVENTORY",
+            "XML_INVOICE",
+            "XML_CANCEL",
+            "XML_CANCEL_BJS"
+          ]
+        }
+      },
+      {
+        "id": "21a7c7ee-2826-470b-a431-d6e71316229f",
+        "value": "Invoice/LineItems/LineItem/UnitCost",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "UnitCost"
+          }
+        }
+      },
+      {
+        "id": "0a935ba4-e6e2-4a5b-8357-f986892774b1",
+        "value": "Invoice/LineItems/LineItem/Description",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "function": {
+          "short_name": "search_in_order",
+          "name": "Search element in order",
+          "icon": "pi pi-search",
+          "params": {
+            "element": "Description"
+          }
+        }
+      },
+      {
+        "id": "d21d63ea-2c47-491b-ba3d-cc35cf7221a2",
+        "value": "Invoice/LineItems/LineItem/discountBreakout",
+        "type": "string",
+        "typeOfVar": "string",
+        "isFather": true,
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "10f30291-6d43-4bd7-8308-4212b06892cd",
+        "value": "Invoice/LineItems/LineItem/discountBreakout/discTypeCode",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "2fd0e781-13e3-49bc-9383-8fb1dd7121a9",
+        "value": "Invoice/LineItems/LineItem/discountBreakout/discDateCode",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "329e1439-fb95-4c95-8db6-35c7a3aa5326",
+        "value": "Invoice/LineItems/LineItem/discountBreakout/discPercent",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "9cbd01c3-eb20-4df7-9bf2-66094f6ded4d",
+        "value": "Invoice/LineItems/LineItem/discountBreakout/discDueDate",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "a18c4ad9-c7b0-4db3-a12b-54ccdc97a086",
+        "value": "Invoice/LineItems/LineItem/discountBreakout/discDaysDue",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "743c3796-f74b-4151-a339-d09d2d8f80f6",
+        "value": "Invoice/LineItems/LineItem/discountBreakout/discAmount",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null
+      },
+      {
+        "id": "214d9d52-0ba5-4b13-aa0d-ff49920933d3",
+        "value": "Invoice/LineItems/LineItem/discountBreakout/description",
+        "type": "string",
+        "typeOfVar": "string",
+        "required": false,
+        "valueDefault": null,
+        "aliasName": "description"
+      }
+    ],
+    "connections": [
+      {
+        "destiny": {
+          "id": "4233a1e1-5df2-47db-bcc3-742bbe62a196",
+          "value": "Invoice/AddressType/ContactName",
+          "type": "string",
+          "typeOfVar": "string",
+          "required": false,
+          "valueDefault": null
+        },
+        "origin": [
+          {
+            "id": "bd97fcd9-581f-45f0-baf9-3056009028f0",
+            "value": "shipto/name",
+            "type": "string",
+            "typeOfVar": "string",
+            "valueDefault": null
+          }
+        ]
+      },
+      {
+        "destiny": {
+          "id": "d639c4e8-0181-4e0d-b28b-05c25124f8db",
+          "value": "Invoice/AddressType/Address1",
+          "type": "string",
+          "typeOfVar": "string",
+          "required": false,
+          "valueDefault": null
+        },
+        "origin": [
+          {
+            "id": "1b989839-bb3d-4706-ad70-5732e0ffdf23",
+            "value": "shipto/address1",
+            "type": "string",
+            "typeOfVar": "string",
+            "valueDefault": null
+          }
+        ]
+      },
+      {
+        "destiny": {
+          "id": "aae9d3ad-9859-44fb-b3b2-83f88613fa20",
+          "value": "Invoice/AddressType/Address2",
+          "type": "string",
+          "typeOfVar": "string",
+          "required": false,
+          "valueDefault": null
+        },
+        "origin": [
+          {
+            "id": "b3668726-0d62-4639-9800-68191190a0d0",
+            "value": "shipto/address2",
+            "type": "string",
+            "typeOfVar": "string",
+            "valueDefault": null
+          }
+        ]
+      },
+      {
+        "destiny": {
+          "id": "ce48da81-ea40-4a80-9988-b513f480cfe1",
+          "value": "Invoice/AddressType/City",
+          "type": "string",
+          "typeOfVar": "string",
+          "required": false,
+          "valueDefault": null
+        },
+        "origin": [
+          {
+            "id": "c2ee7c51-c3f4-41c9-a31b-48860ea95002",
+            "value": "shipto/city",
+            "type": "string",
+            "typeOfVar": "string",
+            "valueDefault": null
+          }
+        ]
+      },
+      {
+        "destiny": {
+          "id": "24f461df-21c1-4cde-ab89-b1ad6da59e0a",
+          "value": "Invoice/AddressType/State",
+          "type": "string",
+          "typeOfVar": "string",
+          "required": false,
+          "valueDefault": null
+        },
+        "origin": [
+          {
+            "id": "c34ee95f-1e86-4c9f-85f4-284c58af3189",
+            "value": "shipto/state",
+            "type": "string",
+            "typeOfVar": "string",
+            "valueDefault": null
+          }
+        ]
+      },
+      {
+        "destiny": {
+          "id": "4c1779fb-6f83-478c-a97a-b015ed53f313",
+          "value": "Invoice/AddressType/PostalCode",
+          "type": "string",
+          "typeOfVar": "string",
+          "required": false,
+          "valueDefault": null
+        },
+        "origin": [
+          {
+            "id": "98fce7c8-d5b6-4605-9b1a-ae37b1f45a76",
+            "value": "shipto/zip",
+            "type": "string",
+            "typeOfVar": "string",
+            "valueDefault": null
+          }
+        ]
+      },
+      {
+        "destiny": {
+          "id": "308c49c0-cf2a-420d-88fb-88ce1bac0f7a",
+          "value": "Invoice/AddressType/Country",
+          "type": "string",
+          "typeOfVar": "string",
+          "required": false,
+          "valueDefault": null
+        },
+        "origin": [
+          {
+            "id": "e0e5d791-34d2-4299-a9b2-d8d1e408f000",
+            "value": "shipto/country",
+            "type": "string",
+            "typeOfVar": "string",
+            "valueDefault": null
+          }
+        ]
+      },
+      {
+        "destiny": {
+          "id": "6f8a87df-8fd7-465a-8cac-6eff2fdae921",
+          "value": "Invoice/ShippedDate",
+          "type": "string",
+          "typeOfVar": "string",
+          "required": false,
+          "valueDefault": null
+        },
+        "origin": [
+          {
+            "id": "42d0d2da-db8c-4393-b425-66db0e1d2bb7",
+            "value": "boxes/shipping_date",
+            "type": "string",
+            "typeOfVar": "string",
+            "valueDefault": null
+          }
+        ]
+      },
+      {
+        "destiny": {
+          "id": "c03b7769-ae2c-475d-abaf-def5cf76447e",
+          "value": "Invoice/trxBalanceDue",
+          "type": "string",
+          "typeOfVar": "string",
+          "required": false,
+          "valueDefault": null
+        },
+        "origin": [
+          {
+            "id": "ed82967c-cef5-452c-9772-28ef51795846",
+            "value": "total_sold_price",
+            "type": "string",
+            "typeOfVar": "string",
+            "valueDefault": null
+          }
+        ]
+      },
+      {
+        "destiny": {
+          "id": "770cf201-1f97-42a6-a3f7-f07637c361ef",
+          "value": "Invoice/LineItems/LineItem/ShipQty",
+          "type": "string",
+          "typeOfVar": "string",
+          "required": false,
+          "valueDefault": null,
+          "function": {
+            "short_name": "search_in_order",
+            "name": "Search element in order",
+            "icon": "pi pi-search",
+            "params": {
+              "element": "ShipQty"
+            }
+          }
+        },
+        "origin": [
+          {
+            "id": "7dfa66d9-f19f-4894-9d69-14ef8c086717",
+            "value": "boxes/items/qty",
+            "type": "string",
+            "typeOfVar": "string",
+            "valueDefault": null
+          }
+        ]
+      }
+    ],
+    "layout": {
+      "viewport": {
+        "x": 362.988355709933,
+        "y": -569.896168831185,
+        "zoom": 0.7845659596656087
+      },
+      "sourceNodePosition": {
+        "x": 32.692430969085336,
+        "y": 37.34899003548358
+      },
+      "targetNodePosition": {
+        "x": 500,
+        "y": 20
+      }
+    }
+  },
+  "mapperSku": {
+    "origins": [],
+    "destinations": [],
+    "connections": []
+  }
+}

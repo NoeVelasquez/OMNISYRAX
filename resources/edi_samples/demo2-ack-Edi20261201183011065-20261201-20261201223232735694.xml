@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<AckMessageBatch><warehouseID></warehouseID><messageAck><type></type><poNumber>Edi20261201183011065</poNumber><OrderDate>20261201</OrderDate><LineItem><OrderLineNumber></OrderLineNumber><QtyOrdered></QtyOrdered><status></status><reason></reason><SKU></SKU><UPC></UPC></LineItem></messageAck><messageBatch><trxReceivedCount></trxReceivedCount><trxAcceptedCount></trxAcceptedCount></messageBatch></AckMessageBatch>

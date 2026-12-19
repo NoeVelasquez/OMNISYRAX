@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Order>
+    <poNumber>Edi20261112195955205</poNumber>
+    <ReferenceNumber>Ref-20261112195955205</ReferenceNumber>
+    <OrderDate>20261112</OrderDate>
+    <ShippingMethod>TEST</ShippingMethod>
+    <Carrier>FDEG</Carrier>
+    <ServiceLevelCode>G2</ServiceLevelCode>
+    <ShipToAddress>
+        <ContactName>EDI Helpdesk</ContactName>
+        <Address1>7000 Target Parkway</Address1>
+        <City>Brooklyn Park</City>
+        <State>MN</State>
+        <PostalCode>55445</PostalCode>
+        <Country>US</Country>
+        <Phone>612-304-3310</Phone>
+    </ShipToAddress>
+    <BillToAddress>
+        <ContactName>Target.com Accounts Payable</ContactName>
+        <Address1>TNC 3110</Address1>
+        <Address2>PO Box 1296</Address2>
+        <City>Minneapolis</City>
+        <State>MN</State>
+        <PostalCode>55440</PostalCode>
+        <Country>US</Country>
+    </BillToAddress>
+    <LineItem>
+        <OrderLineNumber>1</OrderLineNumber>
+        <QtyOrdered>8</QtyOrdered>
+        <UnitOfMeasure>EA</UnitOfMeasure>
+        <Description>Standard EDI Item</Description>
+        <SKU>990394169</SKU>
+        <UPC>419732313275</UPC>
+        <UnitCost>13.73</UnitCost>
+    </LineItem>
+</Order>
